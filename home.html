@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Varshitha! 🎀</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BIRTHDAY WEBSITE LOCK SCREEN -->
+  <div class="lock-screen" id="lockScreen">
+
+    <div class="lock-container">
+
+      <!-- IMAGE SIDE -->
+      <div class="lock-image">
+        <div class="image-overlay">
+          <span class="image-small-text">A LITTLE SURPRISE FOR YOU</span>
+          <h1>Something<br><span>special</span> awaits...</h1>
+          <p>Some surprises are worth unlocking. ♡</p>
+        </div>
+      </div>
+
+      <!-- LOCK SIDE -->
+      <div class="lock-panel">
+
+        <div class="lock-icon">♡</div>
+
+        <span class="lock-eyebrow">A SECRET BIRTHDAY GIFT</span>
+
+        <h2>Before you enter...</h2>
+
+        <p class="lock-description">
+          A little secret is waiting for you.
+          Enter the password and choose the special time to unlock it.
+        </p>
+
+        <label class="lock-label">ENTER THE 4-DIGIT CODE</label>
+
+        <div class="pin-container">
+          <input class="pin-digit" maxlength="1" inputmode="numeric">
+          <input class="pin-digit" maxlength="1" inputmode="numeric">
+          <input class="pin-digit" maxlength="1" inputmode="numeric">
+          <input class="pin-digit" maxlength="1" inputmode="numeric">
+        </div>
+
+        <button class="unlock-button" onclick="unlockWebsite()">
+          Unlock Your Surprise <span>♡</span>
+        </button>
+
+        <p class="lock-error" id="lockError"></p>
+
+        <div class="lock-footer">
+          Made with love, just for you
+          <span>♥</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- WEBSITE CONTENT -->
+  <div id="websiteContent" style="display: none;">
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+      <a class="brand" href="home.html" target="siteFrame">
+        ♡ A Little Surprise
+      </a>
+
+      <div class="nav-links">
+        <a class="active" href="home.html" target="siteFrame">Birthday</a>
+        <a href="gallery.html" target="siteFrame">Her Gallery</a>
+        <a href="video.html" target="siteFrame">Video</a>
+        <a href="letter.html" target="siteFrame">Letter</a>
+      </div>
+
+    </nav>
+
+    <main class="birthday-page">
+
+      <div class="birthday-content">
+
+        <span class="eyebrow">A special day for someone special ✨</span>
+
+        <h1>Happy Birthday,<br><span>Varshitha!</span></h1>
+
+        <p class="birthday-subtitle">
+          Today is all about you. May your day be filled with
+          happiness, laughter, beautiful moments and everything
+          your heart wishes for. 💗
+        </p>
+
+        <!-- CAKE -->
+        <div class="cake-area">
+
+          <div class="cake" id="cake">
+
+            <div class="candles">
+              <div class="candle"><span class="flame"></span></div>
+              <div class="candle"><span class="flame"></span></div>
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-bottom"></div>
+            <div class="cake-plate"></div>
+            <div class="cake-slice" id="cakeSlice"></div>
+
+          </div>
+        </div>
+
+        <p class="cake-message" id="cakeMessage">
+          Make a wish and blow out your candles! 🕯️
+        </p>
+
+        <div class="cake-actions">
+
+          <button class="btn btn-primary" id="blowBtn" onclick="blowCandles()">
+            🌬️ Blow the candles
+          </button>
+
+          <button class="btn btn-secondary" id="cutBtn" onclick="cutCake()">
+            🍰 Cut the cake
+          </button>
+
+        </div>
+
+        <!-- LIVE AGE TIMER -->
+        <section class="age-timer">
+
+          <p class="timer-heading">♡ A beautiful journey since ♡</p>
+
+          <h2>07 December 2005</h2>
+
+          <p class="timer-subtitle">
+            Every second makes your story more beautiful...
+          </p>
+
+          <div class="timer-grid">
+
+            <div class="timer-box">
+              <span id="years">00</span>
+              <small>Years</small>
+            </div>
+
+            <div class="timer-box">
+              <span id="months">00</span>
+              <small>Months</small>
+            </div>
+
+            <div class="timer-box">
+              <span id="days">00</span>
+              <small>Days</small>
+            </div>
+
+            <div class="timer-box">
+              <span id="hours">00</span>
+              <small>Hours</small>
+            </div>
+
+            <div class="timer-box">
+              <span id="minutes">00</span>
+              <small>Minutes</small>
+            </div>
+
+            <div class="timer-box">
+              <span id="seconds">00</span>
+              <small>Seconds</small>
+            </div>
+
+          </div>
+
+          <p class="timer-footer">
+            A life full of little moments and endless possibilities ♡
+          </p>
+
+        </section>
+
+        <div class="wish-note" id="wishNote">
+          <span>♡</span>
+          May all your wishes come true!
+          <span>♡</span>
+        </div>
+
+        <!-- CONTINUE BUTTON -->
+        <a href="gallery.html" target="siteFrame" class="btn btn-primary continue-btn">
+          A little more for you <span>→</span>
+        </a>
+
+      </div>
+    </main>
+
+    <footer>Made with love, just for you ♡</footer>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

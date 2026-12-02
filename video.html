@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Video for You 🎬</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Vertical 9:16 Video Layout */
+    .video-card video {
+      display: block;
+      width: min(100%, 380px);
+      aspect-ratio: 9 / 16;
+      height: auto;
+      margin: 20px auto;
+      object-fit: contain;
+      background: #000;
+      border-radius: 18px;
+    }
+
+    .video-card {
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .video-card video {
+        width: min(85vw, 340px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+
+    <a class="brand" href="home.html" target="siteFrame">
+      ♡ A Little Surprise
+    </a>
+
+    <div class="nav-links">
+      <a href="home.html" target="siteFrame">Birthday</a>
+      <a href="gallery.html" target="siteFrame">Her Gallery</a>
+      <a class="active" href="video.html" target="siteFrame">Video</a>
+      <a href="letter.html" target="siteFrame">Letter</a>
+    </div>
+
+  </nav>
+
+  <main class="section-page">
+
+    <span class="eyebrow">A little something made for you 🎀</span>
+
+    <h1 class="section-heading">
+      A Special <span>Video</span>
+    </h1>
+
+    <p class="section-description">
+      Because some moments deserve more than just pictures. 💗
+    </p>
+
+    <!-- VIDEO SECTION -->
+<div class="video-card">
+
+  <div class="video-decoration">
+    ♡ &nbsp; A memory for you &nbsp; ♡
+  </div>
+
+  <div class="vertical-video-frame">
+    <video
+      id="birthdayVideo"
+      controls
+      playsinline
+      preload="metadata"
+      poster="images/poster.jpg">
+
+      <source src="videos/birthday-video.mp4" type="video/mp4">
+      Your browser does not support video playback.
+
+    </video>
+  </div>
+
+  <p class="video-caption">
+    A little surprise, especially for you ✨
+  </p>
+
+</div>
+
+    <!-- PAGE NAVIGATION -->
+    <div class="page-navigation">
+
+      <a href="gallery.html" target="siteFrame" class="btn btn-secondary">
+        ← Back
+      </a>
+
+      <a href="letter.html" target="siteFrame" class="btn btn-primary">
+        One last thing →
+      </a>
+
+    </div>
+
+  </main>
+
+  <footer>Some things are better felt than explained ♡</footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

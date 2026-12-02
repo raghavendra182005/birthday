@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#siteFrame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  z-index: 1;
+}
+
+.music-player {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 40px;
+  background: rgba(20, 20, 30, 0.92);
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+  backdrop-filter: blur(12px);
+}
+
+/* Hide the complete music panel until the PIN is correct */
+.music-player[hidden] {
+  display: none !important;
+}
+
+.music-player button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #252535;
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-label {
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media(max-width:480px) {
+  .music-player {
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .music-player button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .music-label {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Birthday website loads inside this frame -->
+<iframe
+  id="siteFrame"
+  name="siteFrame"
+  src="home.html"
+  title="Birthday Surprise">
+</iframe>
+
+<!-- Background music belongs only to this main page -->
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="audio/birthday-music.mp3?v=2" type="audio/mpeg">
+</audio>
+
+<!-- Hidden until the correct PIN is entered -->
+<div class="music-player" id="musicPlayer" hidden>
+
+  <button
+    id="musicToggle"
+    type="button"
+    aria-label="Play or pause music"
+    title="Play music">
+    ▶
+  </button>
+
+  <span class="music-label" id="musicLabel">
+    Birthday Music ♡
+  </span>
+
+  <button
+    id="muteToggle"
+    type="button"
+    aria-label="Mute or unmute music"
+    title="Mute music">
+    🔊
+  </button>
+
+</div>
+
+<script>
+const music = document.getElementById("backgroundMusic");
+const frame = document.getElementById("siteFrame");
+
+const musicPlayer = document.getElementById("musicPlayer");
+const musicToggle = document.getElementById("musicToggle");
+const muteToggle = document.getElementById("muteToggle");
+const musicLabel = document.getElementById("musicLabel");
+
+let unlocked = false;
+let videoPlaying = false;
+
+let wasPlayingBeforeVideo = false;
+let wasPlayingBeforeTab = false;
+let pausedByTab = false;
+
+music.volume = 0.5;
+
+
+/* =====================================
+   SHOW MUSIC CONTROLS
+===================================== */
+
+function revealMusicControls() {
+  musicPlayer.hidden = false;
+}
+
+
+/* =====================================
+   UPDATE MUSIC BUTTONS
+===================================== */
+
+function updateControls() {
+
+  musicToggle.textContent = music.paused ? "▶" : "❚❚";
+
+  musicToggle.title = music.paused
+    ? "Play music"
+    : "Pause music";
+
+  musicToggle.setAttribute(
+    "aria-label",
+    music.paused ? "Play music" : "Pause music"
+  );
+
+  musicLabel.textContent = music.paused
+    ? "Birthday Music ♡"
+    : "Playing Music ♡";
+
+  muteToggle.textContent = music.muted ? "🔇" : "🔊";
+
+  muteToggle.title = music.muted
+    ? "Unmute music"
+    : "Mute music";
+
+  muteToggle.setAttribute(
+    "aria-label",
+    music.muted ? "Unmute music" : "Mute music"
+  );
+}
+
+
+/* =====================================
+   START BIRTHDAY MUSIC
+===================================== */
+
+function startBirthdayMusic() {
+
+  unlocked = true;
+
+  revealMusicControls();
+
+  if (videoPlaying || document.hidden) return;
+
+  music.play()
+    .then(updateControls)
+    .catch(error => {
+      console.warn(
+        "Music playback blocked or file unavailable:",
+        error
+      );
+
+      updateControls();
+    });
+}
+
+
+/* =====================================
+   PAUSE BIRTHDAY MUSIC
+===================================== */
+
+function pauseBirthdayMusic() {
+
+  music.pause();
+
+  updateControls();
+}
+
+
+/*
+  Make this function accessible to home.html.
+  It is called directly when the correct PIN is entered.
+*/
+
+window.startBirthdayMusic = startBirthdayMusic;
+
+
+/* =====================================
+   PLAY / PAUSE BUTTON
+===================================== */
+
+musicToggle.addEventListener("click", () => {
+
+  if (music.paused) {
+    startBirthdayMusic();
+  } else {
+    pauseBirthdayMusic();
+  }
+
+});
+
+
+/* =====================================
+   MUTE / UNMUTE BUTTON
+===================================== */
+
+muteToggle.addEventListener("click", () => {
+
+  music.muted = !music.muted;
+
+  updateControls();
+
+});
+
+
+/* =====================================
+   MUSIC EVENTS
+===================================== */
+
+music.addEventListener("play", updateControls);
+music.addEventListener("pause", updateControls);
+music.addEventListener("volumechange", updateControls);
+
+
+/* =====================================
+   MESSAGES FROM CHILD PAGES
+===================================== */
+
+window.addEventListener("message", event => {
+
+  // Only accept messages from this website
+  if (event.origin !== window.location.origin) return;
+
+  const message = event.data;
+
+  if (!message || typeof message !== "object") return;
+
+
+  // Successful PIN unlock
+  if (message.type === "BIRTHDAY_UNLOCKED") {
+
+    unlocked = true;
+
+    revealMusicControls();
+
+    // Start only if it is not already playing
+    if (music.paused) {
+      startBirthdayMusic();
+    }
+
+  }
+
+
+  // Birthday video started
+  if (message.type === "VIDEO_PLAYING") {
+
+    wasPlayingBeforeVideo = !music.paused;
+
+    videoPlaying = true;
+
+    pauseBirthdayMusic();
+
+  }
+
+
+  // Birthday video paused or finished
+  if (message.type === "VIDEO_STOPPED") {
+
+    videoPlaying = false;
+
+    if (
+      wasPlayingBeforeVideo &&
+      !document.hidden &&
+      unlocked
+    ) {
+      startBirthdayMusic();
+    }
+
+    wasPlayingBeforeVideo = false;
+
+  }
+
+});
+
+
+/* =====================================
+   PAUSE WHEN SWITCHING CHROME TABS
+===================================== */
+
+document.addEventListener("visibilitychange", () => {
+
+  if (document.hidden) {
+
+    wasPlayingBeforeTab = !music.paused;
+
+    if (wasPlayingBeforeTab) {
+
+      pausedByTab = true;
+
+      pauseBirthdayMusic();
+
+    }
+
+  } else {
+
+    if (
+      pausedByTab &&
+      wasPlayingBeforeTab &&
+      !videoPlaying &&
+      unlocked
+    ) {
+
+      startBirthdayMusic();
+
+    }
+
+    pausedByTab = false;
+
+    wasPlayingBeforeTab = false;
+
+  }
+
+});
+
+
+/* =====================================
+   CHECK UNLOCK STATUS AFTER NAVIGATION
+===================================== */
+
+frame.addEventListener("load", () => {
+
+  try {
+
+    const childStorage = frame.contentWindow.sessionStorage;
+
+    if (
+      childStorage.getItem("birthdayWebsiteUnlocked") === "true"
+    ) {
+
+      unlocked = true;
+
+      revealMusicControls();
+
+    }
+
+  } catch (error) {
+
+    console.warn(
+      "Could not check website unlock state:",
+      error
+    );
+
+  }
+
+});
+
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+updateControls();
+
+</script>
+
+</body>
+</html>

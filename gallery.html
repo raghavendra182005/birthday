@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Gallery of You ♡</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+
+    <a class="brand" href="home.html" target="siteFrame">
+      ♡ A Little Surprise
+    </a>
+
+    <div class="nav-links">
+      <a href="home.html" target="siteFrame">Birthday</a>
+      <a class="active" href="gallery.html" target="siteFrame">Her Gallery</a>
+      <a href="video.html" target="siteFrame">Video</a>
+      <a href="letter.html" target="siteFrame">Letter</a>
+    </div>
+
+  </nav>
+
+  <main class="section-page">
+
+    <span class="eyebrow">A collection of beautiful moments ✨</span>
+
+    <h1 class="section-heading">
+      A Little Gallery <span>of You</span>
+    </h1>
+
+    <p class="section-description">
+      Just a little collection of your lovely pictures.
+      Every picture has its own kind of magic. 🌷
+    </p>
+
+    <!-- PHOTO GALLERY -->
+    <div class="gallery-container" id="galleryContainer">
+
+      <button class="gallery-arrow left"
+        onclick="changePhoto(-1)"
+        aria-label="Previous photo">
+        ‹
+      </button>
+
+      <div class="photo-frame" id="photoFrame">
+
+        <div class="photo-inner">
+          <img id="galleryImage"
+            src="images/varshitha-1.jpg"
+            alt="Varshitha">
+        </div>
+
+        <p class="photo-caption" id="photoCaption">
+          A little sunshine ♡
+        </p>
+
+      </div>
+
+      <button class="gallery-arrow right"
+        onclick="changePhoto(1)"
+        aria-label="Next photo">
+        ›
+      </button>
+
+    </div>
+
+    <!-- GALLERY PROGRESS -->
+    <div class="gallery-progress">
+
+      <span id="photoCount">01 / 10</span>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+    </div>
+
+    <p class="swipe-hint">
+      ← Swipe or tap the arrows to explore →
+    </p>
+
+    <!-- PAGE NAVIGATION -->
+    <div class="page-navigation">
+
+      <a href="home.html" target="siteFrame" class="btn btn-secondary">
+        ← Back
+      </a>
+
+      <a href="video.html" target="siteFrame" class="btn btn-primary">
+        Next surprise →
+      </a>
+
+    </div>
+
+  </main>
+
+  <footer>Keep smiling, you look lovely doing it ♡</footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
